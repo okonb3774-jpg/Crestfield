@@ -36,6 +36,10 @@ function getAdminCookie(req) {
   return '';
 }
 
+function getPublicOrigin(req) {
+  return `${req.protocol}://${req.get('host')}`;
+}
+
 function isAdminAuthenticated(req) {
   const [expiresText, signature, ...rest] = getAdminCookie(req).split('.');
   if (rest.length || !/^\d+$/.test(expiresText || '') || !signature) return false;
@@ -78,6 +82,7 @@ async function renderAdmin(req, res, options) {
   res.set('Cache-Control', 'no-store');
   res.render('admin', {
     data,
+    publicOrigin: getPublicOrigin(req),
     authed,
     submissionPage,
     error: options && options.error,
@@ -93,13 +98,13 @@ function matchesSecret(candidate, expected) {
     crypto.timingSafeEqual(candidateBuffer, expectedBuffer);
 }
 
-async function renderPage(res, view, extra) {
+async function renderPage(req, res, view, extra) {
   const data = await db.getSettings();
-  res.render(view, { data, ...extra });
+  res.render(view, { data, publicOrigin: getPublicOrigin(req), ...extra });
 }
 
-app.get('/', (req, res, next) => renderPage(res, 'index').catch(next));
-app.get('/highlights', (req, res, next) => renderPage(res, 'highlights').catch(next));
+app.get('/', (req, res, next) => renderPage(req, res, 'index').catch(next));
+app.get('/highlights', (req, res, next) => renderPage(req, res, 'highlights').catch(next));
 
 app.get('/admin', (req, res, next) => renderAdmin(req, res).catch(next));
 
@@ -236,7 +241,7 @@ app.get('/interview', async (req, res, next) => {
   try {
     const record = await submissions.getInterviewByToken(token);
     if (!record) return res.redirect(303, '/highlights');
-    await renderPage(res, 'interview', { email: record.email, verificationId: record.id });
+    await renderPage(req, res, 'interview', { email: record.email, verificationId: record.id });
   } catch (error) {
     next(error);
   }
@@ -260,7 +265,7 @@ app.all(
 );
 
 app.use((req, res, next) => {
-  renderPage(res.status(404), 'index').catch(next);
+  renderPage(req, res.status(404), 'index').catch(next);
 });
 
 app.use((error, req, res, next) => {
