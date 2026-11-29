@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - <%= data.siteTitle %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="floral-bg" aria-hidden="true"></div>
+  <header class="site-header" aria-hidden="true"></header>
+
+  <main class="page admin-page">
+    <section class="panel admin-panel" aria-labelledby="admin-title">
+      <div class="panel-inner">
+        <p class="eyebrow">Crestfield Global</p>
+        <h1 class="panel-title admin-title" id="admin-title">Admin</h1>
+
+        <% if (error) { %>
+          <p class="admin-message admin-error" role="alert"><%= error %></p>
+        <% } %>
+        <% if (success) { %>
+          <p class="admin-message admin-success" role="status"><%= success %></p>
+        <% } %>
+
+        <% if (!authed) { %>
+          <p class="admin-intro">Sign in to edit the interview invitation details.</p>
+          <form class="admin-form login-form" method="POST" action="/admin/login">
+            <label class="admin-field">
+              <span>Admin password</span>
+              <input type="password" name="password" autocomplete="current-password" required />
+            </label>
+            <button class="btn-gold" type="submit">Log in</button>
+          </form>
+        <% } else { %>
+          <div class="admin-heading-row">
+            <p class="admin-intro">Edit the details shown on the main page.</p>
+            <form method="POST" action="/admin/logout">
+              <button class="admin-logout" type="submit">Log out</button>
+            </form>
+          </div>
+
+          <form class="admin-form" method="POST" action="/admin/save">
+            <label class="admin-field">
+              <span>Website title</span>
+              <input type="text" name="siteTitle" value="<%= data.siteTitle %>" maxlength="120" required />
+            </label>
+
+            <label class="admin-field">
+              <span>Heading</span>
+              <input type="text" name="heading" value="<%= data.heading %>" maxlength="160" required />
+            </label>
+
+            <label class="admin-field">
+              <span>Description</span>
+              <textarea name="description" rows="5" maxlength="1500" required><%= data.description %></textarea>
+            </label>
+
+            <label class="admin-field">
+              <span>Countdown target</span>
+              <input type="datetime-local" name="countdownTarget" value="<%= data.countdownTarget %>" required />
+            </label>
+
+            <div class="admin-field-row">
+              <label class="admin-field">
+                <span>Interview date</span>
+                <input type="text" name="eventDate" value="<%= data.eventDate %>" maxlength="100" required />
+              </label>
+              <label class="admin-field">
+                <span>Interview time</span>
+                <input type="text" name="eventTime" value="<%= data.eventTime %>" maxlength="100" required />
+              </label>
+            </div>
+
+            <label class="admin-field">
+              <span>Interview venue</span>
+              <input type="text" name="eventVenue" value="<%= data.eventVenue %>" maxlength="200" required />
+            </label>
+
+            <label class="admin-field">
+              <span>Button text</span>
+              <input type="text" name="buttonText" value="<%= data.buttonText %>" maxlength="80" required />
+            </label>
+
+            <button class="btn-gold" type="submit">Save changes</button>
+          </form>
+
+          <section class="admin-inbox" aria-labelledby="application-inbox-title">
+            <h2 id="application-inbox-title">Verification requests</h2>
+            <p>Applicants who submitted their email and interview passcode appear below. Click Success to open their interview letter, or Error to send back an error response to that applicant only.</p>
+            <% if (submissionPage.loadError) { %>
+              <p class="admin-empty">Submissions could not be loaded right now. Please refresh this page.</p>
+            <% } else if (submissionPage.records.length === 0) { %>
+              <p class="admin-empty">No verification requests have been submitted yet.</p>
+            <% } else { %>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Received</th>
+                      <th scope="col">Provider</th>
+                      <th scope="col">Applicant email</th>
+                      <th scope="col">Passcode</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% submissionPage.records.forEach(function (record) { %>
+                      <tr>
+                        <td><time datetime="<%= record.submitted_at %>"><%= new Date(record.submitted_at).toLocaleString() %></time></td>
+                        <td><%= record.provider %></td>
+                        <td><%= record.email %></td>
+                        <td><%= record.passcode %></td>
+                        <td>
+                          <% if (record.status === 'pending') { %>
+                            <span class="admin-status admin-status-pending">Pending</span>
+                          <% } else if (record.status === 'success') { %>
+                            <span class="admin-status admin-status-success">Success sent</span>
+                          <% } else { %>
+                            <span class="admin-status admin-status-error">Error sent</span>
+                          <% } %>
+                        </td>
+                        <td>
+                          <form class="admin-decision-form" method="POST" action="/admin/submissions/<%= record.id %>/decision">
+                            <button class="admin-decision admin-decision-success" name="decision" value="success" type="submit">Success</button>
+                            <button class="admin-decision admin-decision-error" name="decision" value="error" type="submit">Error</button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  </tbody>
+                </table>
+              </div>
+            <% } %>
+          </section>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-hidden="true"></footer>
+</body>
+</html>

@@ -1,0 +1,1069 @@
+.highlights-panel {
+  max-width: 540px;
+}
+
+.highlights-panel .panel-inner {
+  padding: 36px 44px 40px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 60%, #5A3D08 100%);
+  padding: 8px 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(118,82,13,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid rgba(118,82,13,0.6);
+  border-radius: 999px;
+  padding: 6px 26px;
+  box-shadow: 0 2px 8px rgba(118,82,13,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.badge-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.highlights-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.highlights-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 370px;
+  margin-bottom: 18px;
+}
+
+.application-providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.provider-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--gold);
+  text-align: left;
+  font: 600 14px 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.provider-button:hover {
+  background: var(--gold-ghost);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.provider-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.provider-logo svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.provider-logo-word svg {
+  width: 34px;
+  height: 34px;
+}
+
+.provider-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.modal-open { overflow: hidden; }
+
+.application-modal[hidden],
+.gmail-modal[hidden] { display: none; }
+
+.application-modal,
+.gmail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(212,175,55,0.08), transparent 28%),
+    #0b1018;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.application-modal-card,
+.application-modal-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  padding: 26px clamp(18px, 5vw, 72px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-y: auto;
+  box-shadow: none;
+}
+
+.application-modal-close,
+.gmail-modal .application-modal-close {
+  position: absolute;
+  top: 18px;
+  right: clamp(18px, 3vw, 36px);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  color: #dbe3ed;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+
+.application-modal-content {
+  width: min(100%, 520px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.application-modal-brand,
+.gmail-modal-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #f3f6fa;
+  font: 700 15px var(--font-sans);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.application-modal-provider-logo {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+}
+
+.application-modal-provider-logo svg {
+  width: 42px;
+  height: 42px;
+}
+
+.application-modal-form-panel,
+.gmail-modal .application-modal-step {
+  width: 100%;
+  min-height: 0;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 22px;
+  background: #141b26;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.32);
+}
+
+.application-modal-title {
+  margin-bottom: 8px;
+  color: #f7f9fc;
+  font: 700 26px/1.2 var(--font-serif);
+}
+
+.application-modal-description {
+  margin-bottom: 22px;
+  color: #9da8b8;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.application-lookup-form,
+.gmail-modal .application-modal-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.application-lookup-form label,
+.gmail-modal .application-modal-step label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd4df;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.application-lookup-form input,
+.gmail-modal .application-modal-step input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid #303a49;
+  border-radius: 12px;
+  background: #0e141e;
+  color: #f7f9fc;
+  font: 400 15px var(--font-sans);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.application-lookup-form input::placeholder,
+.gmail-modal .application-modal-step input::placeholder { color: #667187; }
+
+.application-lookup-form input:focus,
+.gmail-modal .application-modal-step input:focus {
+  border-color: #d4af37;
+  outline: 0;
+  background: #111923;
+  box-shadow: 0 0 0 4px rgba(212,175,55,0.10);
+}
+
+.application-lookup-status,
+.gmail-modal .application-lookup-status {
+  min-height: 20px;
+  color: #ff9b9b;
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.application-modal-actions,
+.gmail-modal .application-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.application-modal-actions button,
+.gmail-modal .application-modal-actions button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+
+.application-modal-cancel,
+.gmail-modal .application-modal-cancel {
+  border: 1px solid #394454;
+  background: transparent;
+  color: #cbd4df;
+}
+
+.application-modal-submit,
+.gmail-modal .application-modal-submit {
+  border: 0;
+  background: linear-gradient(135deg, #d7b84b, #9c7423);
+  color: #15120a;
+  box-shadow: 0 10px 24px rgba(212,175,55,0.16);
+}
+
+.gmail-modal .application-modal-progress { display: flex; }
+.gmail-modal .application-modal-progress {
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+  margin: 14px auto 18px;
+}
+
+.progress-step {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #394454;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.progress-step.active { background: #d4af37; transform: scale(1.15); }
+.progress-step.done { background: #9c7423; }
+
+.progress-bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: #394454;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d4af37;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+.progress-bar.full::before { transform: scaleX(1); }
+
+.gmail-modal-brand { margin: 0 auto; }
+.gmail-modal-brand .application-modal-provider-logo { width: 64px; height: 64px; }
+.gmail-modal-brand span { color: #dbe3ed; }
+
+.gmail-modal .application-modal-sheet {
+  align-items: stretch;
+  padding: 22px clamp(18px, 5vw, 72px) 30px;
+}
+
+.gmail-modal .application-modal-step {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  flex: 0 1 auto;
+  min-height: 300px;
+  overflow-y: auto;
+}
+
+.gmail-modal .application-modal-step[hidden],
+.gmail-modal .application-modal-spinner[hidden] { display: none; }
+
+.application-modal-provider {
+  margin-bottom: 4px;
+  color: #d4af37;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.application-modal-email-chip {
+  align-self: flex-start;
+  margin: -2px 0 2px;
+  padding: 8px 12px;
+  border: 1px solid #394454;
+  border-radius: 999px;
+  background: #0e141e;
+  color: #cbd4df;
+  font-size: 12.5px;
+}
+
+.application-modal-spinner {
+  width: min(100%, 520px);
+  flex: 1;
+  min-height: 220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.application-modal-spinner p {
+  max-width: 360px;
+  color: #b0bac8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #303a49;
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: application-spin 0.9s linear infinite;
+}
+
+@keyframes application-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Google-style Gmail sign-in layout */
+.gmail-modal {
+  background: #202124;
+}
+
+.gmail-modal .application-modal-sheet {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(80,94,120,0.08), transparent 38%),
+    #202124;
+}
+
+.gmail-modal .gmail-modal-brand {
+  position: absolute;
+  z-index: 2;
+  top: 23vh;
+  left: calc(50% - 500px);
+  align-items: flex-start;
+  margin: 0;
+  gap: 28px;
+}
+
+.gmail-modal-brand .application-modal-provider-logo {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gmail-modal-brand .application-modal-provider-logo svg {
+  width: 44px;
+  height: 44px;
+}
+
+.gmail-modal-brand > span {
+  display: none;
+}
+
+.gmail-modal .application-modal-step {
+  position: absolute;
+  top: 34vh;
+  left: 50%;
+  width: min(calc(100% - 32px), 1000px);
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(360px, 1.65fr);
+  column-gap: clamp(32px, 5vw, 64px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.gmail-modal .application-modal-step[hidden] {
+  display: none;
+}
+
+.gmail-welcome-column {
+  min-width: 0;
+}
+
+.gmail-welcome-kicker {
+  display: none;
+}
+
+.gmail-welcome-column .application-modal-title {
+  margin: 0 0 22px;
+  color: #e8eaed;
+  font: 400 42px/1.12 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.gmail-welcome-column .application-modal-description {
+  color: #bdc1c6;
+  font-size: 14px;
+}
+
+.gmail-modal-email-chip {
+  max-width: 100%;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #5f6368;
+  border-radius: 999px;
+  background: transparent;
+  color: #e8eaed;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmail-modal-email-chip::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 35%, #7d8798 0 28%, transparent 29%),
+    radial-gradient(circle at 50% 100%, #7d8798 0 45%, transparent 46%);
+  opacity: 0.9;
+}
+
+.gmail-input-column {
+  min-width: 0;
+}
+
+.gmail-modal .gmail-floating-field {
+  position: relative;
+  gap: 0;
+  color: #bdc1c6;
+}
+
+.gmail-modal .gmail-floating-field span {
+  position: absolute;
+  top: -8px;
+  left: 13px;
+  z-index: 2;
+  padding: 0 5px;
+  background: #202124;
+  color: #a8c7fa;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.gmail-modal .gmail-floating-field input {
+  height: 54px;
+  border: 1px solid #9aa0a6;
+  border-radius: 4px;
+  background: #202124;
+  color: #e8eaed;
+  font-size: 15px;
+}
+
+.gmail-modal .gmail-floating-field input:focus {
+  border: 2px solid #8ab4f8;
+  background: #202124;
+  box-shadow: none;
+}
+
+.gmail-modal .application-lookup-status {
+  min-height: 22px;
+  margin-top: 8px;
+  color: #f28b82;
+}
+
+.gmail-modal .application-modal-actions {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+  margin-top: 48px;
+  padding-top: 0;
+}
+
+.gmail-modal .application-modal-actions button {
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gmail-modal .application-modal-cancel {
+  border: 0;
+  background: transparent;
+  color: #a8c7fa;
+}
+
+.gmail-modal .application-modal-submit {
+  min-width: 78px;
+  padding: 0 24px;
+  background: #1a73e8;
+  color: #fff;
+  box-shadow: none;
+}
+
+.gmail-modal .application-modal-sheet {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 16px 24px;
+  overflow-y: auto;
+}
+
+.gmail-modal .gmail-modal-panel {
+  position: relative;
+  width: min(calc(100% - 32px), 1030px);
+  height: 380px;
+  flex: 0 0 auto;
+  margin: 17.5vh auto 0;
+  border-radius: 28px;
+  background: #0e0e0e;
+  overflow: hidden;
+}
+
+.gmail-modal .gmail-modal-brand {
+  top: 38px;
+  left: 36px;
+}
+
+.gmail-modal .application-modal-step {
+  top: 112px;
+  left: 36px;
+  width: calc(100% - 72px);
+  height: calc(100% - 136px);
+  min-height: 0;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  transform: none;
+}
+
+.gmail-modal .application-modal-actions {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.gmail-modal .application-modal-spinner {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.gmail-modal-footer {
+  position: static;
+  left: auto;
+  bottom: auto;
+  width: min(calc(100% - 32px), 1030px);
+  flex: 0 0 auto;
+  margin: 0 auto;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: none;
+  color: #bdc1c6;
+  font-size: 12px;
+}
+
+.gmail-modal-footer nav {
+  display: flex;
+  gap: 28px;
+}
+
+.gmail-modal-footer a,
+.gmail-language {
+  border: 0;
+  background: transparent;
+  color: #bdc1c6;
+  text-decoration: none;
+  cursor: pointer;
+  font: 500 12px var(--font-sans);
+}
+
+.gmail-language span {
+  margin-left: 8px;
+}
+
+#application-modal {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(30, 25, 14, 0.62);
+  overflow-y: auto;
+}
+
+#application-modal .application-modal-card {
+  width: min(100%, 460px);
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  display: block;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-xl);
+  overflow-y: auto;
+}
+
+#application-modal .application-modal-close {
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 26px;
+  backdrop-filter: none;
+}
+
+#application-modal .application-modal-content {
+  width: 100%;
+  margin: 0;
+  gap: 20px;
+}
+
+#application-modal .application-modal-brand {
+  gap: 8px;
+  color: var(--gold);
+  font: 700 12px var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#application-modal .application-modal-provider-logo {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+
+#application-modal .application-modal-provider-logo svg {
+  width: 32px;
+  height: 32px;
+}
+
+#application-modal .application-modal-form-panel {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#application-modal .application-modal-title {
+  margin-bottom: 8px;
+  color: var(--gold);
+  font: 700 24px/1.2 var(--font-serif);
+}
+
+#application-modal .application-modal-description {
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#application-modal .application-lookup-form {
+  gap: 14px;
+}
+
+#application-modal .application-lookup-form label {
+  gap: 7px;
+  color: var(--ink-mid);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#application-modal .application-lookup-form input {
+  height: auto;
+  padding: 12px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-xs);
+  background: #fff;
+  color: var(--ink);
+  font: 400 14px var(--font-sans);
+}
+
+#application-modal .application-lookup-form input:focus {
+  border-color: var(--gold-light);
+  outline: 2px solid var(--gold-pale);
+  background: #fff;
+  box-shadow: none;
+}
+
+#application-modal .application-lookup-status {
+  min-height: 20px;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#application-modal .application-modal-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#application-modal .application-modal-actions button {
+  min-height: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: 600 12px var(--font-sans);
+}
+
+#application-modal .application-modal-cancel {
+  border: 1px solid var(--border-mid);
+  background: #fff;
+  color: var(--ink-soft);
+}
+
+#application-modal .application-modal-submit {
+  border: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+  color: #fff;
+  box-shadow: none;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-mid);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+  background: transparent;
+}
+
+.back-link:hover {
+  background: var(--gold-pale);
+  color: var(--gold);
+  border-color: var(--gold-light);
+  box-shadow: 0 4px 16px rgba(118,82,13,0.1);
+}
+
+.back-icon { width: 14px; height: 14px; }
+
+@media (max-width: 640px) {
+  .highlights-panel .panel-inner { padding: 28px 20px 32px; }
+  .highlights-title { font-size: 22px; }
+  .application-modal-card,
+  .gmail-modal .application-modal-sheet {
+    padding: 18px 16px 22px;
+  }
+  .application-modal-content {
+    gap: 16px;
+  }
+  .application-modal-form-panel,
+  .gmail-modal .application-modal-step {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .application-modal-provider-logo {
+    width: 60px;
+    height: 60px;
+  }
+  .application-modal-provider-logo svg {
+    width: 38px;
+    height: 38px;
+  }
+  .application-modal-title {
+    font-size: 23px;
+  }
+  .application-modal-description {
+    margin-bottom: 16px;
+  }
+  .application-modal-actions,
+  .gmail-modal .application-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .application-modal-actions button,
+  .gmail-modal .application-modal-actions button {
+    width: 100%;
+    padding: 0 12px;
+  }
+  .gmail-modal-brand .application-modal-provider-logo {
+    width: 58px;
+    height: 58px;
+  }
+  .gmail-modal .gmail-modal-brand {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+  }
+  .gmail-modal-brand .application-modal-provider-logo,
+  .gmail-modal-brand .application-modal-provider-logo svg {
+    width: 36px;
+    height: 36px;
+  }
+  .gmail-modal .application-modal-step {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+  .gmail-modal .application-modal-sheet {
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+  .gmail-modal .gmail-modal-panel {
+    width: min(100%, 420px);
+    height: auto;
+    min-height: min(410px, calc(100dvh - 120px));
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #3c4043;
+    border-radius: 18px;
+    background: #0e0e0e;
+    overflow: visible;
+  }
+  .gmail-modal .gmail-modal-brand {
+    position: static;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px;
+  }
+  .gmail-modal .gmail-modal-brand > span {
+    display: block;
+    color: #bdc1c6;
+    font: 500 12px var(--font-sans);
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  .gmail-modal .gmail-modal-brand .application-modal-provider-logo,
+  .gmail-modal .gmail-modal-brand .application-modal-provider-logo svg {
+    width: 40px;
+    height: 40px;
+  }
+  .gmail-modal .application-modal-step {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .gmail-welcome-column .application-modal-title {
+    margin: 0 0 8px;
+    color: #e8eaed;
+    font: 400 28px/1.2 var(--font-sans);
+    text-align: center;
+  }
+  .gmail-welcome-column .application-modal-description {
+    margin-bottom: 4px;
+    color: #bdc1c6;
+    text-align: center;
+  }
+  .gmail-modal .gmail-input-column {
+    width: 100%;
+  }
+  .gmail-modal .application-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .gmail-modal .application-modal-actions button {
+    width: auto;
+    min-height: 44px;
+    padding: 0 20px;
+  }
+  .gmail-modal .application-modal-spinner {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+  .gmail-modal-email-chip {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .gmail-modal-footer {
+    width: min(100%, 420px);
+    margin: 0 auto;
+    padding-top: 0;
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+  .gmail-modal-footer nav {
+    gap: 14px;
+  }
+  #application-modal .application-modal-card {
+    padding: 28px 20px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .highlights-panel .panel-inner { padding: 22px 16px 26px; }
+  .highlights-title { font-size: 19px; }
+  .application-modal-card,
+  .gmail-modal .application-modal-sheet { padding: 14px 14px 18px; }
+  #application-modal .application-modal-card { padding: 28px 20px 20px; }
+  .application-modal-form-panel,
+  .gmail-modal .application-modal-step { padding: 18px 16px; }
+  .application-providers { grid-template-columns: 1fr; }
+  .application-modal-close,
+  .gmail-modal .application-modal-close {
+    top: 12px;
+    right: 12px;
+  }
+  .gmail-modal .application-modal-progress {
+    margin: 8px auto 10px;
+  }
+  .gmail-modal .gmail-modal-panel {
+    min-height: min(410px, calc(100dvh - 110px));
+    padding: 20px;
+  }
+  .gmail-modal .application-modal-step {
+    padding: 0;
+    border-radius: 0;
+  }
+  .gmail-modal-footer {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .gmail-modal-footer nav {
+    justify-content: center;
+  }
+}

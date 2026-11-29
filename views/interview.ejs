@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Interview Letter - <%= data.siteTitle %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/interview.css" />
+</head>
+<body>
+  <div class="floral-bg" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <header class="site-header" aria-hidden="true"></header>
+
+  <main class="page interview-page">
+    <article class="letter-sheet" aria-labelledby="letter-heading">
+      <div class="letter-edge" aria-hidden="true"></div>
+
+      <div class="letter-paper">
+        <div class="letter-email-row">
+          <span class="letter-email-label">Applicant</span>
+          <span class="letter-email-value"><%= email %></span>
+        </div>
+
+        <div class="letter-ornament" aria-hidden="true">
+          <span class="letter-ornament-line"></span>
+          <span class="letter-ornament-diamond"></span>
+          <span class="letter-ornament-line right"></span>
+        </div>
+
+        <p class="letter-brand">Crestfield Global</p>
+        <h1 class="letter-heading" id="letter-heading">Interview Invitation</h1>
+        <p class="letter-date">Ref: CG-<%= verificationId.slice(0, 8).toUpperCase() %></p>
+
+        <div class="letter-body">
+          <p class="letter-salutation">Dear Applicant,</p>
+
+          <p>
+            Congratulations! Following the review of your application, we are delighted to invite you to
+            an interview with the Crestfield Global recruitment panel. This invitation is extended to you
+            personally and to no other applicant.
+          </p>
+
+          <p>
+            Please take a moment to review your interview details below. We kindly ask that you arrive a
+            few minutes early, bring a copy of this letter, and come prepared to discuss your experience
+            and aspirations.
+          </p>
+
+          <div class="letter-details">
+            <div class="letter-detail">
+              <span class="letter-detail-label">Interview Date</span>
+              <span class="letter-detail-value"><%= data.eventDate %></span>
+            </div>
+            <div class="letter-detail">
+              <span class="letter-detail-label">Interview Time</span>
+              <span class="letter-detail-value"><%= data.eventTime %></span>
+            </div>
+            <div class="letter-detail">
+              <span class="letter-detail-label">Venue</span>
+              <span class="letter-detail-value"><%= data.eventVenue %></span>
+            </div>
+          </div>
+
+          <p>
+            Should you need to reschedule or have any questions before the day, simply reply to the
+            message that delivered this letter and our team will be glad to assist you.
+          </p>
+
+          <p>We look forward to meeting you and wish you the very best.</p>
+
+          <p class="letter-signoff">Warm regards,</p>
+          <p class="letter-signature">The Recruitment Team</p>
+          <p class="letter-company">Crestfield Global</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" aria-hidden="true"></footer>
+</body>
+</html>

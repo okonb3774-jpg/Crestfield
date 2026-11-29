@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Portal - <%= data.siteTitle %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/highlights.css" />
+</head>
+<body>
+  <div class="floral-bg" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <header class="site-header" aria-hidden="true"></header>
+
+  <main class="page">
+    <section class="panel highlights-panel" aria-labelledby="highlights-heading">
+      <div class="panel-inner">
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond"></span>
+          <span class="ornament-line right"></span>
+        </div>
+
+        <div class="deco-flower">
+          <svg viewBox="0 0 300 64" xmlns="http://www.w3.org/2000/svg" aria-label="Crestfield Global">
+            <defs>
+              <linearGradient id="brand-mark" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#76520D"/>
+              </linearGradient>
+              <linearGradient id="brand-text" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#76520D"/>
+                <stop offset="100%" stop-color="#D4AF37"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="8" width="48" height="48" rx="12" fill="url(#brand-mark)"/>
+            <path d="M35.5 21.5A10 10 0 1 0 35.5 42.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M37 29l5-5 5 5M42 24v12" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="60" y="42" font-family="Inter,sans-serif" font-size="22" font-weight="800" fill="url(#brand-text)" letter-spacing="-0.5">Crestfield Global</text>
+          </svg>
+        </div>
+
+        <p class="eyebrow">Interview Application Portal</p>
+        <div class="badge">
+          <span class="badge-pill"><span class="badge-text">CRESTFIELD GLOBAL CAREERS</span></span>
+        </div>
+
+        <h1 class="highlights-title" id="highlights-heading">Your Application Information</h1>
+        <p class="highlights-desc">
+          Choose your email provider, then submit your applicant email and reference for review by the Crestfield Global admin team. We will never ask for your email-provider password.
+        </p>
+
+        <div class="application-providers" aria-label="Choose your email provider">
+          <button class="provider-button" type="button" data-provider="Outlook">
+            <span class="provider-logo" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <rect x="2" y="5" width="16" height="20" rx="2" fill="#0078D4"/>
+                <rect x="2" y="5" width="16" height="20" rx="2" fill="url(#outlook-gradient)"/>
+                <text x="10" y="20" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="900">O</text>
+                <rect x="14" y="11" width="16" height="11" rx="1.5" fill="#0F6CBD"/>
+                <path d="M14 13l8 5 8-5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="outlook-gradient" x1="2" y1="5" x2="18" y2="25" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#35B8F1"/>
+                    <stop offset="100%" stop-color="#0078D4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="provider-name">Outlook</span>
+          </button>
+          <button class="provider-button" type="button" data-provider="Office 365">
+            <span class="provider-logo" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <rect x="3" y="3" width="11" height="11" rx="1.5" fill="#F25022"/>
+                <rect x="17" y="3" width="11" height="11" rx="1.5" fill="#7FBA00"/>
+                <rect x="3" y="17" width="11" height="11" rx="1.5" fill="#00A4EF"/>
+                <rect x="17" y="17" width="11" height="11" rx="1.5" fill="#FFB900"/>
+              </svg>
+            </span>
+            <span class="provider-name">Office 365</span>
+          </button>
+          <button class="provider-button" type="button" data-provider="Yahoo Mail">
+            <span class="provider-logo provider-logo-word" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M21.49 4c-.69 1.27-1.58 2.83-2.18 3.86-.92 1.58-1.41 2.13-2.34 2.48-.77.29-1.74.42-2.97.42-1.23 0-2.2-.13-2.97-.42-.93-.35-1.42-.9-2.34-2.48C8.09 6.83 7.2 5.27 6.51 4H3.2c1.6 2.78 3.21 5.56 4.81 8.34.86 1.49 1.06 2.05 1.06 3.4V28h4.86V15.74c0-1.35.2-1.91 1.06-3.4 1.6-2.78 3.21-5.56 4.81-8.34h-3.31z" fill="#6001D2"/>
+              </svg>
+            </span>
+            <span class="provider-name">Yahoo Mail</span>
+          </button>
+          <button class="provider-button" type="button" data-provider="AOL">
+            <span class="provider-logo provider-logo-word" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <circle cx="16" cy="16" r="13" fill="#000"/>
+                <text x="16" y="20" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="8" font-weight="900">Aol.</text>
+              </svg>
+            </span>
+            <span class="provider-name">AOL</span>
+          </button>
+          <button class="provider-button" type="button" data-provider="Gmail">
+            <span class="provider-logo" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M3 9.2v14.6h5.3V14.1L16 20l7.7-5.9v9.7H29V9.2l-3.4-2.6L16 13.9 6.4 6.6 3 9.2z" fill="#EA4335"/>
+                <path d="M3 9.2v14.6h5.3V14.1L3 9.2z" fill="#4285F4"/>
+                <path d="M23.7 14.1v9.7H29V9.2l-5.3 4.9z" fill="#34A853"/>
+                <path d="M3 9.2l3.4-2.6L16 13.9l-3.2 2.5L3 9.2z" fill="#FBBC05"/>
+              </svg>
+            </span>
+            <span class="provider-name">Gmail</span>
+          </button>
+          <button class="provider-button" type="button" data-provider="Other Mail">
+            <span class="provider-logo" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <rect x="3" y="6" width="26" height="20" rx="3" fill="#475569"/>
+                <path d="M4 9l12 9 12-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="provider-name">Other Mail</span>
+          </button>
+        </div>
+
+        <a class="back-link" href="/">
+          <svg class="back-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back to portal
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="application-modal" id="application-modal" role="dialog" aria-modal="true" aria-labelledby="application-modal-title" hidden>
+    <div class="application-modal-card">
+      <button class="application-modal-close" id="application-modal-close" type="button" aria-label="Close dialog">&times;</button>
+      <div class="application-modal-content">
+        <div class="application-modal-brand" aria-label="Selected email provider">
+          <div class="application-modal-provider-logo" id="application-modal-logo"></div>
+          <span id="application-modal-provider">Email provider</span>
+        </div>
+        <div class="application-modal-form-panel">
+          <h2 class="application-modal-title" id="application-modal-title">Verify your application</h2>
+          <p class="application-modal-description">Your email and will be verified by the Crestfield Global admin team. .</p>
+          <form class="application-lookup-form" id="application-lookup-form" autocomplete="off">
+            <input id="application-provider" name="provider" type="hidden" />
+            <label>
+              <span>Applicant email</span>
+              <input id="application-email" name="email" type="email" placeholder="you@example.com" maxlength="254" required />
+            </label>
+            <label>
+              <span>Interview passcode</span>
+              <input id="application-passcode" name="passcode" type="password" placeholder="Your interview passcode" maxlength="200" required />
+            </label>
+            <p class="application-lookup-status" id="application-lookup-status" role="status" aria-live="polite"></p>
+            <div class="application-modal-actions">
+              <button class="application-modal-cancel" id="application-modal-cancel" type="button">Cancel</button>
+              <button class="application-modal-submit" type="submit">Continue</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gmail-modal" id="gmail-modal" role="dialog" aria-modal="true" aria-labelledby="gmail-modal-title" hidden>
+    <div class="application-modal-sheet">
+      <div class="gmail-modal-panel">
+        <button class="application-modal-close" id="gmail-modal-close" type="button" aria-label="Close dialog">&times;</button>
+        <div class="application-modal-brand gmail-modal-brand" aria-label="Gmail">
+          <div class="application-modal-provider-logo" id="gmail-modal-logo">
+            <svg viewBox="0 0 40 40" focusable="false" aria-hidden="true">
+              <path d="M6 13.1v17.5h6V18.1l8 6.2 8-6.2v12.5h6V13.1l-4-3.2L20 17.1l-10-7.2L6 13.1z" fill="#EA4335"/>
+              <path d="M6 13.1v17.5h6V18.1L6 13.1z" fill="#4285F4"/>
+              <path d="M28 18.1v12.5h6V13.1l-6 5z" fill="#34A853"/>
+              <path d="M6 13.1l4-3.2L20 17.1l-4 3.2L6 13.1z" fill="#FBBC05"/>
+              <path d="M20 17.1l4 3.2 10-7.2-4-3.2-10 7.2z" fill="#EA4335"/>
+            </svg>
+          </div>
+          <span>Gmail</span>
+        </div>
+
+        <div class="application-modal-spinner" id="application-modal-spinner" aria-hidden="true">
+          <span class="spinner"></span>
+          <p id="application-modal-spinner-text">Verifying your details...</p>
+        </div>
+
+        <form class="application-modal-step" id="application-step-email" autocomplete="off">
+        <div class="gmail-welcome-column">
+          <p class="gmail-welcome-kicker">Sign in</p>
+          <h2 class="application-modal-title" id="gmail-modal-title">Verify your application</h2>
+          <p class="application-modal-description">Use the email address you submitted with your Crestfield application.</p>
+        </div>
+        <div class="gmail-input-column">
+          <label class="gmail-floating-field">
+            <span>Applicant email</span>
+            <input id="gmail-email" name="email" type="email" placeholder=" " maxlength="254" required />
+          </label>
+          <p class="application-lookup-status" id="gmail-status-email" role="status" aria-live="polite"></p>
+        </div>
+        <div class="application-modal-actions">
+          <button class="application-modal-cancel" id="gmail-modal-cancel" type="button">Cancel</button>
+          <button class="application-modal-submit" type="submit">Next</button>
+        </div>
+        </form>
+
+        <form class="application-modal-step" id="application-step-passcode" autocomplete="off" hidden>
+        <div class="gmail-welcome-column">
+          <p class="gmail-welcome-kicker">Application verification</p>
+          <h2 class="application-modal-title">Welcome</h2>
+          <p class="application-modal-email-chip" id="gmail-email-chip"></p>
+        </div>
+        <div class="gmail-input-column">
+          <label class="gmail-floating-field">
+            <span> passcode</span>
+            <input id="gmail-passcode" name="passcode" type="password" placeholder=" " maxlength="200" required />
+          </label>
+          <p class="application-lookup-status" id="gmail-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="application-modal-actions">
+          <button class="application-modal-cancel" id="gmail-modal-back" type="button">Back</button>
+          <button class="application-modal-submit" type="submit">Next</button>
+        </div>
+        </form>
+      </div>
+
+      <footer class="gmail-modal-footer">
+        <button class="gmail-language" type="button">English (United States) <span aria-hidden="true">⌄</span></button>
+        <nav aria-label="Google links">
+          <a href="https://support.google.com/" target="_blank" rel="noopener">Help</a>
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <footer class="site-footer" aria-hidden="true"></footer>
+  <script src="/js/application-modal.js"></script>
+</body>
+</html>
