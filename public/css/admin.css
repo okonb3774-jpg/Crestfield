@@ -233,7 +233,112 @@
   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
 }
 
+.admin-inbox-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border-mid);
+  border-radius: 999px;
+  background: var(--gold-ghost);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+.admin-live-status.connected + .admin-live-dot,
+.admin-live-pill:has(.admin-live-status.connected) .admin-live-dot {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.admin-device-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(242, 230, 191, 0.45);
+}
+
+.admin-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-tool-button {
+  padding: 8px 12px;
+  border: 1px solid var(--border-mid);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-mid);
+  font: 700 11px var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.admin-tool-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-tool-button-primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #fff;
+}
+
+.admin-tool-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.admin-device-status {
+  margin: 0 !important;
+  color: var(--ink-soft);
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+
+.admin-device-status.success {
+  color: #166534;
+}
+
+.admin-device-status.error,
+.admin-live-status.error {
+  color: #b91c1c;
+}
+
 @media (max-width: 640px) {
+  .admin-inbox-heading,
+  .admin-device-tools { align-items: stretch; flex-direction: column; }
+  .admin-live-pill { align-self: flex-start; }
+  .admin-tool-actions { flex-direction: column; }
+  .admin-tool-button { width: 100%; }
+
+
   .admin-panel .panel-inner { padding: 28px 20px; }
   .admin-field-row { flex-direction: column; }
   .admin-heading-row { flex-direction: column; }

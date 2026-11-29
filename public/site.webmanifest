@@ -1,9 +1,12 @@
 {
   "name": "Crestfield Global",
-  "short_name": "Crestfield",
-  "description": "Crestfield Global official interview portal",
-  "start_url": "/",
+  "short_name": "Crestfield Admin",
+  "description": "Crestfield Global verification request admin inbox",
+  "id": "/admin",
+  "start_url": "/admin",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
   "background_color": "#FCF8EB",
   "theme_color": "#76520D",
   "icons": [

@@ -7,6 +7,8 @@ const helmet = require('helmet');
 
 const db = require('./lib/db');
 const submissions = require('./lib/submissions');
+const adminStreams = require('./lib/admin-streams');
+const pushNotifications = require('./lib/push-notifications');
 
 submissions.bootstrapAdmin();
 
@@ -108,6 +110,51 @@ app.get('/highlights', (req, res, next) => renderPage(req, res, 'highlights').ca
 
 app.get('/admin', (req, res, next) => renderAdmin(req, res).catch(next));
 
+app.get('/admin/api/submissions', async (req, res, next) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).json({ success: false, error: 'Admin session required.' });
+  try {
+    const records = await submissions.listSubmissions(process.env.ADMIN_PASSWORD);
+    res.json({ success: true, records });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/admin/api/submissions/stream', (req, res) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).end();
+  res.set({
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'Content-Type': 'text/event-stream',
+    'X-Accel-Buffering': 'no',
+  });
+  res.flushHeaders();
+  adminStreams.addStream(res);
+});
+
+app.get('/admin/api/push-config', async (req, res, next) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).json({ success: false, error: 'Admin session required.' });
+  try {
+    const publicKey = await pushNotifications.getPublicKey();
+    res.json({ success: true, publicKey });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/admin/api/push-subscriptions', async (req, res, next) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).json({ success: false, error: 'Admin session required.' });
+  try {
+    await pushNotifications.saveSubscription(req.body, req.get('user-agent'));
+    res.status(201).json({ success: true });
+  } catch (error) {
+    if (error.message === 'Invalid push subscription.') {
+      return res.status(400).json({ success: false, error: 'Invalid notification subscription.' });
+    }
+    next(error);
+  }
+});
+
 app.post('/api/applications', async (req, res, next) => {
   const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
   const passcode = typeof req.body.passcode === 'string' ? req.body.passcode.trim() : '';
@@ -125,6 +172,10 @@ app.post('/api/applications', async (req, res, next) => {
 
   try {
     const record = await submissions.createSubmission({ email, passcode, provider });
+    adminStreams.broadcast('submissions-updated');
+    void pushNotifications.notifyNewSubmission({ email, provider }).catch((error) => {
+      console.error('[push] Could not notify admin devices:', error.message);
+    });
     res.status(201).json({
       success: true,
       id: record.id,
@@ -190,6 +241,7 @@ app.post('/admin/submissions/:id/decision', async (req, res, next) => {
 
   try {
     await submissions.decideSubmission(id, decision, process.env.ADMIN_PASSWORD);
+    adminStreams.broadcast('submissions-updated');
     const message = decision === 'success'
       ? 'Success response sent. That applicant can now open their interview letter.'
       : 'Error response sent. That applicant will be asked to check their details.';
