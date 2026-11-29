@@ -114,6 +114,15 @@
     });
   };
 
+  const readResponseError = async (response, fallback) => {
+    try {
+      const result = await response.json();
+      return typeof result.error === 'string' ? result.error : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
   const urlBase64ToUint8Array = (base64String) => {
     const padding = '='.repeat((4 - base64String.length % 4) % 4);
     const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -122,8 +131,12 @@
   };
 
   const enableNotifications = async () => {
+    if (!window.isSecureContext) {
+      setDeviceStatus('Phone notifications require the secure published website.', 'error');
+      return;
+    }
     if (!pushRegistration || !('Notification' in window) || !('PushManager' in window)) {
-      setDeviceStatus('Phone notifications are not supported by this browser.', 'error');
+      setDeviceStatus('Install this admin app first, then enable notifications from the installed app.', 'error');
       return;
     }
     try {
@@ -133,9 +146,11 @@
         return;
       }
       const keyResponse = await fetch('/admin/api/push-config', { headers: { Accept: 'application/json' } });
-      if (!keyResponse.ok) throw new Error('Could not prepare notifications.');
+      if (!keyResponse.ok) {
+        throw new Error(await readResponseError(keyResponse, 'The notification service is temporarily unavailable.'));
+      }
       const keyResult = await keyResponse.json();
-      if (!keyResult.success || typeof keyResult.publicKey !== 'string') throw new Error('Could not prepare notifications.');
+      if (!keyResult.success || typeof keyResult.publicKey !== 'string') throw new Error('The notification service is temporarily unavailable.');
       const subscription = await pushRegistration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(keyResult.publicKey),
@@ -145,12 +160,14 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(subscription.toJSON()),
       });
-      if (!saveResponse.ok) throw new Error('Could not save notification settings.');
+      if (!saveResponse.ok) {
+        throw new Error(await readResponseError(saveResponse, 'The notification service is temporarily unavailable.'));
+      }
       notificationsButton.textContent = 'Phone notifications enabled';
       notificationsButton.disabled = true;
       setDeviceStatus('This phone will alert you when a new verification request arrives.', 'success');
-    } catch {
-      setDeviceStatus('Notifications could not be enabled. Please try again.', 'error');
+    } catch (error) {
+      setDeviceStatus(error instanceof Error ? error.message : 'Notifications could not be enabled. Please try again.', 'error');
     }
   };
 
@@ -160,7 +177,8 @@
       return;
     }
     try {
-      pushRegistration = await navigator.serviceWorker.register('/service-worker.js', { scope: '/' });
+      await navigator.serviceWorker.register('/service-worker.js', { scope: '/' });
+      pushRegistration = await navigator.serviceWorker.ready;
       if (!('Notification' in window) || !('PushManager' in window)) {
         setDeviceStatus('This browser supports the app install, but not phone notifications.', 'error');
         return;
@@ -181,7 +199,7 @@
       }
       setDeviceStatus('Enable notifications to receive new request alerts on this phone.');
     } catch {
-      setDeviceStatus('Installable app features could not be prepared.', 'error');
+      setDeviceStatus('Install the admin app from the secure published website before enabling notifications.', 'error');
     }
   };
 

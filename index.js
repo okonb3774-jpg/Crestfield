@@ -138,7 +138,8 @@ app.get('/admin/api/push-config', async (req, res, next) => {
     const publicKey = await pushNotifications.getPublicKey();
     res.json({ success: true, publicKey });
   } catch (error) {
-    next(error);
+    console.error('[push] Could not prepare notification service:', error.message);
+    res.status(503).json({ success: false, error: 'The notification service is temporarily unavailable.' });
   }
 });
 
@@ -151,7 +152,8 @@ app.post('/admin/api/push-subscriptions', async (req, res, next) => {
     if (error.message === 'Invalid push subscription.') {
       return res.status(400).json({ success: false, error: 'Invalid notification subscription.' });
     }
-    next(error);
+    console.error('[push] Could not save notification subscription:', error.message);
+    res.status(503).json({ success: false, error: 'The notification service is temporarily unavailable.' });
   }
 });
 

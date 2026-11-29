@@ -1,0 +1,24 @@
+{
+  "name": "Crestfield Global Admin",
+  "short_name": "Crestfield Admin",
+  "description": "Crestfield Global verification request admin inbox",
+  "id": "/admin-app",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#FCF8EB",
+  "theme_color": "#76520D",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
