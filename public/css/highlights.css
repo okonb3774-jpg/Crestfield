@@ -542,6 +542,26 @@ body.modal-open { overflow: hidden; }
   min-width: 0;
 }
 
+.gmail-help-link {
+  display: inline-block;
+  color: #a8c7fa;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.gmail-help-link:hover {
+  color: #c3d9fc;
+  text-decoration: underline;
+}
+
+.gmail-private-note {
+  color: #9aa0a6;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .gmail-modal .gmail-floating-field {
   position: relative;
   gap: 0;
@@ -634,6 +654,24 @@ body.modal-open { overflow: hidden; }
 .gmail-modal .gmail-modal-brand {
   top: 38px;
   left: 36px;
+}
+
+.gmail-modal .application-modal-close {
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #9aa0a6;
+  font-size: 24px;
+  backdrop-filter: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.gmail-modal .application-modal-close:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #e8eaed;
 }
 
 .gmail-modal .application-modal-step {
@@ -939,7 +977,7 @@ body.modal-open { overflow: hidden; }
     height: auto;
     min-height: min(410px, calc(100dvh - 120px));
     margin: auto;
-    padding: 24px;
+    padding: 34px 20px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -947,6 +985,19 @@ body.modal-open { overflow: hidden; }
     border-radius: 18px;
     background: #0e0e0e;
     overflow: visible;
+  }
+  .gmail-modal .application-modal-close {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+  .gmail-help-link {
+    justify-self: start;
+  }
+  .gmail-modal .gmail-input-column {
+    gap: 4px;
   }
   .gmail-modal .gmail-modal-brand {
     position: static;
