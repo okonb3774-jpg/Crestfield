@@ -656,9 +656,9 @@ body.modal-open { overflow: hidden; }
   left: 36px;
 }
 
-.gmail-modal .application-modal-close {
-  top: 14px;
-  right: 14px;
+.gmail-modal .application-modal-sheet > .application-modal-close {
+  top: 16px;
+  right: 18px;
   width: 40px;
   height: 40px;
   border: 0;
@@ -669,7 +669,7 @@ body.modal-open { overflow: hidden; }
   transition: background var(--transition), color var(--transition);
 }
 
-.gmail-modal .application-modal-close:hover {
+.gmail-modal .application-modal-sheet > .application-modal-close:hover {
   background: rgba(255, 255, 255, 0.09);
   color: #e8eaed;
 }
@@ -986,7 +986,7 @@ body.modal-open { overflow: hidden; }
     background: #0e0e0e;
     overflow: visible;
   }
-  .gmail-modal .application-modal-close {
+  .gmail-modal .application-modal-sheet > .application-modal-close {
     top: 10px;
     right: 10px;
     width: 38px;
@@ -1095,7 +1095,7 @@ body.modal-open { overflow: hidden; }
   .gmail-modal .application-modal-step { padding: 18px 16px; }
   .application-providers { grid-template-columns: 1fr; }
   .application-modal-close,
-  .gmail-modal .application-modal-close {
+  .gmail-modal .application-modal-sheet > .application-modal-close {
     top: 12px;
     right: 12px;
   }
