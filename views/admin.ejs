@@ -110,6 +110,7 @@
               </div>
               <p class="admin-device-status" id="admin-device-status">Install the admin app and enable notifications on this phone to receive new request alerts. If the install button does not appear, use your browser menu and choose Add to Home Screen.</p>
             </div>
+            <p class="admin-action-status" id="admin-action-status" role="status" aria-live="polite"></p>
 
             <% if (submissionPage.loadError) { %>
               <p class="admin-empty" id="admin-empty">Submissions could not be loaded right now. The live inbox will try again automatically.</p>
@@ -146,7 +147,7 @@
                         <% } %>
                       </td>
                       <td>
-                        <form class="admin-decision-form" method="POST" action="/admin/submissions/<%= record.id %>/decision">
+                        <form class="admin-decision-form" method="POST" action="/admin/submissions/<%= record.id %>/decision" data-submission-id="<%= record.id %>">
                           <button class="admin-decision admin-decision-success" name="decision" value="success" type="submit">Success</button>
                           <button class="admin-decision admin-decision-error" name="decision" value="error" type="submit">Error</button>
                         </form>

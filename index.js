@@ -232,6 +232,27 @@ app.post('/admin/logout', (req, res) => {
   res.redirect(303, '/admin');
 });
 
+app.post('/admin/api/submissions/:id/decision', async (req, res, next) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).json({ success: false, error: 'Admin session required.' });
+
+  const id = req.params.id;
+  const decision = req.body.decision;
+  if (!/^[0-9a-f-]{36}$/i.test(id) || (decision !== 'success' && decision !== 'error')) {
+    return res.status(400).json({ success: false, error: 'Invalid submission decision.' });
+  }
+
+  try {
+    await submissions.decideSubmission(id, decision, process.env.ADMIN_PASSWORD);
+    adminStreams.broadcast('submissions-updated');
+    const message = decision === 'success'
+      ? 'Success response sent. The applicant can now open their interview letter.'
+      : 'Error response sent. The applicant will be asked to check their details.';
+    res.json({ success: true, message });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.post('/admin/submissions/:id/decision', async (req, res, next) => {
   if (!isAdminAuthenticated(req)) return res.redirect(303, '/admin');
 

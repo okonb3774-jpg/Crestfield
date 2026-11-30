@@ -3,6 +3,7 @@
   const notificationsButton = document.getElementById('enable-admin-notifications');
   const deviceStatus = document.getElementById('admin-device-status');
   const liveStatus = document.getElementById('admin-live-status');
+  const actionStatus = document.getElementById('admin-action-status');
   const tableWrap = document.getElementById('admin-table-wrap');
   const tableBody = document.getElementById('admin-table-body');
   const emptyState = document.getElementById('admin-empty');
@@ -44,6 +45,7 @@
     const form = document.createElement('form');
     form.className = 'admin-decision-form';
     form.method = 'POST';
+    form.dataset.submissionId = id;
     form.action = `/admin/submissions/${encodeURIComponent(id)}/decision`;
 
     for (const decision of ['success', 'error']) {
@@ -98,6 +100,41 @@
       renderRecords(result.records);
     } catch {
       setLiveStatus('Unable to refresh right now', 'error');
+    }
+  };
+
+  const submitDecision = async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches('.admin-decision-form')) return;
+    event.preventDefault();
+
+    const button = event.submitter;
+    const decision = button instanceof HTMLButtonElement ? button.value : '';
+    const id = form.dataset.submissionId;
+    if (!id || (decision !== 'success' && decision !== 'error')) return;
+
+    const buttons = [...form.querySelectorAll('button')];
+    buttons.forEach((formButton) => { formButton.disabled = true; });
+    if (actionStatus) actionStatus.textContent = 'Sending response...';
+
+    try {
+      const response = await fetch(`/admin/api/submissions/${encodeURIComponent(id)}/decision`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ decision }),
+      });
+      if (response.status === 401) {
+        window.location.reload();
+        return;
+      }
+      if (!response.ok) throw new Error(await readResponseError(response, 'The response could not be sent.'));
+      const result = await response.json();
+      if (!result.success) throw new Error('The response could not be sent.');
+      await refreshInbox();
+      if (actionStatus) actionStatus.textContent = result.message;
+    } catch (error) {
+      buttons.forEach((formButton) => { formButton.disabled = false; });
+      if (actionStatus) actionStatus.textContent = error instanceof Error ? error.message : 'The response could not be sent.';
     }
   };
 
@@ -217,6 +254,7 @@
     installButton.hidden = true;
   });
 
+  document.addEventListener('submit', submitDecision);
   notificationsButton.addEventListener('click', enableNotifications);
   refreshInbox();
   connectToInbox();

@@ -203,22 +203,33 @@
 }
 
 .admin-decision-form {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(82px, 1fr));
   gap: 8px;
+  min-width: 176px;
 }
 
 .admin-decision {
-  padding: 7px 16px;
+  min-width: 82px;
+  min-height: 38px;
+  padding: 0 13px;
   border: 0;
   border-radius: 999px;
-  font: 700 12px var(--font-sans);
+  font: 700 11px var(--font-sans);
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition), opacity var(--transition);
 }
 
-.admin-decision:hover {
+.admin-decision:hover:not(:disabled) {
   transform: translateY(-1px);
   filter: brightness(1.05);
+}
+
+.admin-decision:disabled {
+  cursor: wait;
+  opacity: 0.58;
 }
 
 .admin-decision-success {
@@ -231,6 +242,14 @@
   background: #dc2626;
   color: #fff;
   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+}
+
+.admin-action-status {
+  min-height: 20px;
+  margin: 12px 0 0 !important;
+  color: #166534 !important;
+  font-size: 12px !important;
+  font-weight: 600;
 }
 
 .admin-inbox-heading {
@@ -337,7 +356,7 @@
   .admin-live-pill { align-self: flex-start; }
   .admin-tool-actions { flex-direction: column; }
   .admin-tool-button { width: 100%; }
-
+  .admin-table { min-width: 760px; }
 
   .admin-panel .panel-inner { padding: 28px 20px; }
   .admin-field-row { flex-direction: column; }

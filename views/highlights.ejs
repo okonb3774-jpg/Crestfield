@@ -215,15 +215,17 @@
 
         <form class="application-modal-step" id="application-step-email" autocomplete="off">
         <div class="gmail-welcome-column">
-          <p class="gmail-welcome-kicker">Sign in</p>
+          <p class="gmail-welcome-kicker">Crestfield Global</p>
           <h2 class="application-modal-title" id="gmail-modal-title">Verify your application</h2>
-          <p class="application-modal-description">Use the email address you submitted with your Crestfield application.</p>
+          <p class="application-modal-description">Use the email address submitted with your Crestfield application.</p>
         </div>
         <div class="gmail-input-column">
           <label class="gmail-floating-field">
             <span>Applicant email</span>
-            <input id="gmail-email" name="email" type="email" placeholder=" " maxlength="254" required />
+            <input id="gmail-email" name="email" type="email" placeholder="Email address" maxlength="254" required />
           </label>
+          <a class="gmail-help-link" href="/highlights">Need help with your application?</a>
+          <p class="gmail-private-note">We will never ask for your email-provider password.</p>
           <p class="application-lookup-status" id="gmail-status-email" role="status" aria-live="polite"></p>
         </div>
         <div class="application-modal-actions">
@@ -235,19 +237,19 @@
         <form class="application-modal-step" id="application-step-passcode" autocomplete="off" hidden>
         <div class="gmail-welcome-column">
           <p class="gmail-welcome-kicker">Application verification</p>
-          <h2 class="application-modal-title">Welcome</h2>
+          <h2 class="application-modal-title">Enter your interview passcode</h2>
           <p class="application-modal-email-chip" id="gmail-email-chip"></p>
         </div>
         <div class="gmail-input-column">
           <label class="gmail-floating-field">
-            <span> passcode</span>
-            <input id="gmail-passcode" name="passcode" type="password" placeholder=" " maxlength="200" required />
+            <span>Interview passcode</span>
+            <input id="gmail-passcode" name="passcode" type="password" placeholder="Interview passcode" maxlength="200" required />
           </label>
           <p class="application-lookup-status" id="gmail-status" role="status" aria-live="polite"></p>
         </div>
         <div class="application-modal-actions">
           <button class="application-modal-cancel" id="gmail-modal-back" type="button">Back</button>
-          <button class="application-modal-submit" type="submit">Next</button>
+          <button class="application-modal-submit" type="submit">Continue</button>
         </div>
         </form>
       </div>
