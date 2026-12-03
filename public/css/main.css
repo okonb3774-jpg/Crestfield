@@ -592,7 +592,7 @@ body {
     border-left: none;
     border-right: none;
     border-top: none;
-    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

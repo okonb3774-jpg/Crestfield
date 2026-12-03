@@ -7,6 +7,9 @@
   const tableWrap = document.getElementById('admin-table-wrap');
   const tableBody = document.getElementById('admin-table-body');
   const emptyState = document.getElementById('admin-empty');
+  const searchInput = document.getElementById('admin-submission-search');
+  const searchCount = document.getElementById('admin-search-count');
+  let inboxRecords = [];
   let deferredInstallPrompt = null;
   let pushRegistration = null;
   let stream;
@@ -62,7 +65,7 @@
     return cell;
   };
 
-  const renderRecords = (records) => {
+  const renderRecords = (records, query = '') => {
     tableBody.replaceChildren();
     for (const record of records) {
       const row = document.createElement('tr');
@@ -84,7 +87,23 @@
     const hasRecords = records.length > 0;
     tableWrap.hidden = !hasRecords;
     emptyState.hidden = hasRecords;
-    if (!hasRecords) emptyState.textContent = 'No verification requests have been submitted yet.';
+    if (!hasRecords) {
+      emptyState.textContent = query ? `No requests match “${query}”.` : 'No verification requests have been submitted yet.';
+    }
+    if (searchCount) {
+      const requestLabel = records.length === 1 ? 'request' : 'requests';
+      searchCount.textContent = query
+        ? `${records.length} of ${inboxRecords.length} ${requestLabel}`
+        : `${records.length} ${requestLabel}`;
+    }
+  };
+
+  const applySearch = () => {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const visibleRecords = query
+      ? inboxRecords.filter((record) => `${record.email} ${record.passcode}`.toLowerCase().includes(query))
+      : inboxRecords;
+    renderRecords(visibleRecords, query);
   };
 
   const refreshInbox = async () => {
@@ -97,7 +116,8 @@
       if (!response.ok) throw new Error('Inbox request failed.');
       const result = await response.json();
       if (!result.success || !Array.isArray(result.records)) throw new Error('Inbox response was invalid.');
-      renderRecords(result.records);
+      inboxRecords = result.records;
+      applySearch();
     } catch {
       setLiveStatus('Unable to refresh right now', 'error');
     }
@@ -255,6 +275,7 @@
   });
 
   document.addEventListener('submit', submitDecision);
+  if (searchInput) searchInput.addEventListener('input', applySearch);
   notificationsButton.addEventListener('click', enableNotifications);
   refreshInbox();
   connectToInbox();

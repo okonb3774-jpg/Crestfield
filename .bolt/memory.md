@@ -14,14 +14,16 @@
 
 ## Visual design & UX direction
 
+- No curved bottom edges on shared page panels or the letter page on mobile — user explicitly dislikes bottom-only border radius; keep page bottoms square across all pages.
 - Modal design is provider-specific:
   - Gmail → full-screen, rounded two-step modal: Step 1 email entry → Next (brief spin) → Step 2 passcode entry → Continue → "verifying, please wait" spinner.
   - Outlook, Office 365, Yahoo Mail, AOL, Other Mail → original compact popup, email + passcode on one form, then a waiting message that updates automatically with admin decision.
 - Term "application reference" removed; all providers use "interview passcode".
-- Loading spinner shown during verification.
-- Admin inbox: rows with applicant email, provider, passcode, status badge, and Success/Error buttons.
-- Interview letter page: notebook-paper aesthetic with ruled lines, red margin, applicant email at top, formal letter content.
-- Letter page accessible only via private link generated at approval time.
+- Admin page layout (user-specified order): **Verification requests section first (top)**, then Edit invitation details below.
+- Request table must be inside a bounded container with both X and Y overflow (sticky headers) — avoid endless page scrolling.
+- Search field on Verification requests filters live by applicant email and passcode; show request count and a "no matches" empty state; live refreshes must preserve the active search query.
+- Admin layout should be polished and responsive across all devices (better spacing, mobile-friendly).
+- Interview letter page: notebook-paper aesthetic with ruled lines, red margin, applicant email at top, formal letter content; accessible only via private link generated at approval time.
 - Per-row admin decisions affect only the targeted applicant.
 
 ## Decisions, constraints & rationale
@@ -32,6 +34,7 @@
 - Temporary admin password was set during testing — must be changed before public launch.
 - Error path returns applicant to the passcode step (not email step) for retry.
 - Full end-to-end flow tested live for both modal types: Gmail submission → Success → letter page; Outlook submission → Error → retry message.
+- Page frame curve removal and admin reorder/search applied consistently across templates; build verified.
 
 ## Open questions & assumptions
 

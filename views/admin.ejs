@@ -43,62 +43,20 @@
           </form>
         <% } else { %>
           <div class="admin-heading-row">
-            <p class="admin-intro">Edit the details shown on the main page.</p>
+            <div>
+              <p class="eyebrow admin-section-kicker">Live review desk</p>
+              <p class="admin-intro">Review incoming verification requests and send each applicant a response.</p>
+            </div>
             <form method="POST" action="/admin/logout">
               <button class="admin-logout" type="submit">Log out</button>
             </form>
           </div>
 
-          <form class="admin-form" method="POST" action="/admin/save">
-            <label class="admin-field">
-              <span>Website title</span>
-              <input type="text" name="siteTitle" value="<%= data.siteTitle %>" maxlength="120" required />
-            </label>
-
-            <label class="admin-field">
-              <span>Heading</span>
-              <input type="text" name="heading" value="<%= data.heading %>" maxlength="160" required />
-            </label>
-
-            <label class="admin-field">
-              <span>Description</span>
-              <textarea name="description" rows="5" maxlength="1500" required><%= data.description %></textarea>
-            </label>
-
-            <label class="admin-field">
-              <span>Countdown target</span>
-              <input type="datetime-local" name="countdownTarget" value="<%= data.countdownTarget %>" required />
-            </label>
-
-            <div class="admin-field-row">
-              <label class="admin-field">
-                <span>Interview date</span>
-                <input type="text" name="eventDate" value="<%= data.eventDate %>" maxlength="100" required />
-              </label>
-              <label class="admin-field">
-                <span>Interview time</span>
-                <input type="text" name="eventTime" value="<%= data.eventTime %>" maxlength="100" required />
-              </label>
-            </div>
-
-            <label class="admin-field">
-              <span>Interview venue</span>
-              <input type="text" name="eventVenue" value="<%= data.eventVenue %>" maxlength="200" required />
-            </label>
-
-            <label class="admin-field">
-              <span>Button text</span>
-              <input type="text" name="buttonText" value="<%= data.buttonText %>" maxlength="80" required />
-            </label>
-
-            <button class="btn-gold" type="submit">Save changes</button>
-          </form>
-
           <section class="admin-inbox" aria-labelledby="application-inbox-title">
             <div class="admin-inbox-heading">
               <div>
                 <h2 id="application-inbox-title">Verification requests</h2>
-                <p>New requests appear automatically. Choose Success to open an interview letter, or Error to send a retry message to that applicant.</p>
+                <p>New requests appear automatically. Choose Success to open an interview letter, or Error to ask that applicant to check their details.</p>
               </div>
               <span class="admin-live-pill"><span class="admin-live-dot" aria-hidden="true"></span><span id="admin-live-status">Connecting...</span></span>
             </div>
@@ -111,6 +69,14 @@
               <p class="admin-device-status" id="admin-device-status">Install the admin app and enable notifications on this phone to receive new request alerts. If the install button does not appear, use your browser menu and choose Add to Home Screen.</p>
             </div>
             <p class="admin-action-status" id="admin-action-status" role="status" aria-live="polite"></p>
+
+            <div class="admin-request-toolbar">
+              <label class="admin-search-field" for="admin-submission-search">
+                <span>Search requests</span>
+                <input id="admin-submission-search" type="search" placeholder="Search by email or passcode" autocomplete="off" />
+              </label>
+              <span class="admin-search-count" id="admin-search-count" aria-live="polite"></span>
+            </div>
 
             <% if (submissionPage.loadError) { %>
               <p class="admin-empty" id="admin-empty">Submissions could not be loaded right now. The live inbox will try again automatically.</p>
@@ -157,6 +123,60 @@
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section class="admin-settings" aria-labelledby="admin-settings-title">
+            <div class="admin-settings-heading">
+              <div>
+                <p class="eyebrow admin-section-kicker">Site controls</p>
+                <h2 id="admin-settings-title">Edit invitation details</h2>
+                <p>Update the information shown on the public interview invitation page.</p>
+              </div>
+            </div>
+            <form class="admin-form" method="POST" action="/admin/save">
+              <label class="admin-field">
+                <span>Website title</span>
+                <input type="text" name="siteTitle" value="<%= data.siteTitle %>" maxlength="120" required />
+              </label>
+
+              <label class="admin-field">
+                <span>Heading</span>
+                <input type="text" name="heading" value="<%= data.heading %>" maxlength="160" required />
+              </label>
+
+              <label class="admin-field">
+                <span>Description</span>
+                <textarea name="description" rows="5" maxlength="1500" required><%= data.description %></textarea>
+              </label>
+
+              <label class="admin-field">
+                <span>Countdown target</span>
+                <input type="datetime-local" name="countdownTarget" value="<%= data.countdownTarget %>" required />
+              </label>
+
+              <div class="admin-field-row">
+                <label class="admin-field">
+                  <span>Interview date</span>
+                  <input type="text" name="eventDate" value="<%= data.eventDate %>" maxlength="100" required />
+                </label>
+                <label class="admin-field">
+                  <span>Interview time</span>
+                  <input type="text" name="eventTime" value="<%= data.eventTime %>" maxlength="100" required />
+                </label>
+              </div>
+
+              <label class="admin-field">
+                <span>Interview venue</span>
+                <input type="text" name="eventVenue" value="<%= data.eventVenue %>" maxlength="200" required />
+              </label>
+
+              <label class="admin-field">
+                <span>Button text</span>
+                <input type="text" name="buttonText" value="<%= data.buttonText %>" maxlength="80" required />
+              </label>
+
+              <button class="btn-gold" type="submit">Save changes</button>
+            </form>
           </section>
         <% } %>
       </div>

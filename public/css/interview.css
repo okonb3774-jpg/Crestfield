@@ -202,7 +202,9 @@
 }
 
 @media (max-width: 640px) {
-  .interview-page { padding: 24px 10px 48px; }
+  .interview-page { padding: 0; }
+  .letter-sheet { border-radius: 0; }
+
 
   .letter-paper {
     padding: 26px 22px 34px;
