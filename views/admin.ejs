@@ -97,9 +97,27 @@
                   </tr>
                 </thead>
                 <tbody id="admin-table-body">
-                  <% submissionPage.records.forEach(function (record) { %>
+                  <% let currentDayKey = ''; %>
+                  <% submissionPage.records.forEach(function (record) {
+                    const recordDate = new Date(record.submitted_at);
+                    const dayKey = recordDate.toDateString();
+                    if (dayKey !== currentDayKey) {
+                      currentDayKey = dayKey;
+                      const dayCount = submissionPage.records.filter(function (item) {
+                        return new Date(item.submitted_at).toDateString() === dayKey;
+                      }).length;
+                  %>
+                    <tr class="admin-day-divider">
+                      <td colspan="6">
+                        <div class="admin-day-divider-content">
+                          <span class="admin-day-divider-label"><%= recordDate.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) %></span>
+                          <span class="admin-day-divider-count"><%= dayCount %> request<%= dayCount === 1 ? '' : 's' %></span>
+                        </div>
+                      </td>
+                    </tr>
+                  <% } %>
                     <tr>
-                      <td><time datetime="<%= record.submitted_at %>"><%= new Date(record.submitted_at).toLocaleString() %></time></td>
+                      <td><time datetime="<%= record.submitted_at %>"><%= recordDate.toLocaleString() %></time></td>
                       <td><%= record.provider %></td>
                       <td><%= record.email %></td>
                       <td><%= record.passcode %></td>

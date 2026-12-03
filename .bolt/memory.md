@@ -21,6 +21,7 @@
 - Term "application reference" removed; all providers use "interview passcode".
 - Admin page layout (user-specified order): **Verification requests section first (top)**, then Edit invitation details below.
 - Request table must be inside a bounded container with both X and Y overflow (sticky headers) — avoid endless page scrolling.
+- Request table groups submissions by day: each new date starts with a bold full-width gold divider row showing the date and number of requests that day. Dividers must persist through live updates and within search-filtered results (with per-filter day counts).
 - Search field on Verification requests filters live by applicant email and passcode; show request count and a "no matches" empty state; live refreshes must preserve the active search query.
 - Admin layout should be polished and responsive across all devices (better spacing, mobile-friendly).
 - Interview letter page: notebook-paper aesthetic with ruled lines, red margin, applicant email at top, formal letter content; accessible only via private link generated at approval time.
@@ -33,8 +34,8 @@
 - Admin password stored in environment variable `ADMIN_PASSWORD`; server syncs stored verification on every startup so password changes propagate.
 - Temporary admin password was set during testing — must be changed before public launch.
 - Error path returns applicant to the passcode step (not email step) for retry.
+- Day grouping is implemented in both server-rendered table and live-update scripts so initial load, refreshes, and searches stay consistent; build verified.
 - Full end-to-end flow tested live for both modal types: Gmail submission → Success → letter page; Outlook submission → Error → retry message.
-- Page frame curve removal and admin reorder/search applied consistently across templates; build verified.
 
 ## Open questions & assumptions
 

@@ -251,6 +251,37 @@
   background: rgba(255, 255, 255, 0.66);
 }
 
+.admin-day-divider td {
+  padding: 16px 12px 8px;
+  border-bottom: 0;
+  background: var(--gold-ghost) !important;
+}
+
+.admin-day-divider-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-top: 3px solid var(--gold);
+  border-bottom: 1px solid var(--border-mid);
+  background: linear-gradient(90deg, rgba(242, 230, 191, 0.72), rgba(255, 255, 255, 0.68));
+}
+
+.admin-day-divider-label {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.admin-day-divider-count {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .admin-table tbody tr:hover td {
   background: #fffdf5;
 }

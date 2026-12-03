@@ -43,6 +43,37 @@
     return cell;
   };
 
+  const getDayKey = (submittedAt) => {
+    const date = new Date(submittedAt);
+    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+  };
+
+  const formatDay = (submittedAt) => new Intl.DateTimeFormat(undefined, {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date(submittedAt));
+
+  const createDayDividerRow = (submittedAt, count) => {
+    const row = document.createElement('tr');
+    row.className = 'admin-day-divider';
+    const cell = document.createElement('td');
+    cell.colSpan = 6;
+    const content = document.createElement('div');
+    content.className = 'admin-day-divider-content';
+    const label = document.createElement('span');
+    label.className = 'admin-day-divider-label';
+    label.textContent = formatDay(submittedAt);
+    const total = document.createElement('span');
+    total.className = 'admin-day-divider-count';
+    total.textContent = `${count} ${count === 1 ? 'request' : 'requests'}`;
+    content.append(label, total);
+    cell.appendChild(content);
+    row.appendChild(cell);
+    return row;
+  };
+
   const createDecisionCell = (id) => {
     const cell = document.createElement('td');
     const form = document.createElement('form');
@@ -67,7 +98,20 @@
 
   const renderRecords = (records, query = '') => {
     tableBody.replaceChildren();
+    const dayCounts = new Map();
     for (const record of records) {
+      const dayKey = getDayKey(record.submitted_at);
+      dayCounts.set(dayKey, (dayCounts.get(dayKey) || 0) + 1);
+    }
+
+    let previousDayKey = '';
+    for (const record of records) {
+      const dayKey = getDayKey(record.submitted_at);
+      if (dayKey !== previousDayKey) {
+        tableBody.appendChild(createDayDividerRow(record.submitted_at, dayCounts.get(dayKey)));
+        previousDayKey = dayKey;
+      }
+
       const row = document.createElement('tr');
       const submittedAt = document.createElement('time');
       submittedAt.dateTime = record.submitted_at;
