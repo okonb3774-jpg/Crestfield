@@ -33,6 +33,19 @@
     return cell;
   };
 
+  const createCopyCell = (value, label) => {
+    const cell = document.createElement('td');
+    const button = document.createElement('button');
+    const text = value == null ? '' : String(value);
+    button.className = 'admin-copy-value';
+    button.type = 'button';
+    button.dataset.copyValue = text;
+    button.setAttribute('aria-label', `Copy ${label}`);
+    button.textContent = text;
+    cell.appendChild(button);
+    return cell;
+  };
+
   const createStatusCell = (status) => {
     const cell = document.createElement('td');
     const badge = document.createElement('span');
@@ -121,8 +134,8 @@
       row.append(
         receivedCell,
         createCell(record.provider),
-        createCell(record.email),
-        createCell(record.passcode),
+        createCopyCell(record.email, 'applicant email'),
+        createCopyCell(record.passcode, 'interview passcode'),
         createStatusCell(record.status),
         createDecisionCell(record.id),
       );
@@ -319,6 +332,27 @@
   });
 
   document.addEventListener('submit', submitDecision);
+  document.addEventListener('click', async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest('.admin-copy-value');
+    if (!(button instanceof HTMLButtonElement)) return;
+    const value = button.dataset.copyValue || '';
+    if (!value) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      const originalText = button.textContent;
+      button.textContent = 'Copied';
+      button.classList.add('copied');
+      window.setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove('copied');
+      }, 1400);
+    } catch {
+      if (actionStatus) actionStatus.textContent = 'Copying is unavailable in this browser. Select the value manually.';
+    }
+  });
   if (searchInput) searchInput.addEventListener('input', applySearch);
   notificationsButton.addEventListener('click', enableNotifications);
   refreshInbox();

@@ -119,8 +119,8 @@
                     <tr>
                       <td><time datetime="<%= record.submitted_at %>"><%= recordDate.toLocaleString() %></time></td>
                       <td><%= record.provider %></td>
-                      <td><%= record.email %></td>
-                      <td><%= record.passcode %></td>
+                      <td><button class="admin-copy-value" type="button" data-copy-value="<%= record.email %>" aria-label="Copy applicant email"><%= record.email %></button></td>
+                      <td><button class="admin-copy-value" type="button" data-copy-value="<%= record.passcode %>" aria-label="Copy interview passcode"><%= record.passcode %></button></td>
                       <td>
                         <% if (record.status === 'pending') { %>
                           <span class="admin-status admin-status-pending">Pending</span>
