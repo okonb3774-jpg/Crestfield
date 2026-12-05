@@ -210,7 +210,7 @@
 }
 
 .admin-table-wrap {
-  max-height: clamp(320px, 58vh, 620px);
+  max-height: clamp(480px, 70vh, 820px);
   overflow: auto;
   margin-top: 14px;
   border: 1px solid var(--border);
@@ -517,7 +517,7 @@
   .admin-request-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
   .admin-search-field { max-width: none; }
   .admin-search-count { padding-bottom: 0; }
-  .admin-table-wrap { max-height: 52vh; margin-top: 12px; }
+  .admin-table-wrap { max-height: 64vh; margin-top: 12px; }
   .admin-table { min-width: 920px; }
 
   .admin-panel .panel-inner { padding: 28px 20px 36px; }
