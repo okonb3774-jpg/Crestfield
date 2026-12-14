@@ -109,7 +109,7 @@
     return cell;
   };
 
-  const renderRecords = (records, query = '') => {
+  const renderRecords = (records, query = '', isDatabaseSearch = false) => {
     tableBody.replaceChildren();
     const dayCounts = new Map();
     for (const record of records) {
@@ -145,22 +145,62 @@
     tableWrap.hidden = !hasRecords;
     emptyState.hidden = hasRecords;
     if (!hasRecords) {
-      emptyState.textContent = query ? `No requests match “${query}”.` : 'No verification requests have been submitted yet.';
+      emptyState.textContent = query
+      ? `No requests match “${query}”.`
+      : 'No verification requests have been submitted yet.';
     }
     if (searchCount) {
       const requestLabel = records.length === 1 ? 'request' : 'requests';
-      searchCount.textContent = query
-        ? `${records.length} of ${inboxRecords.length} ${requestLabel}`
-        : `${records.length} ${requestLabel}`;
+      if (isDatabaseSearch) {
+        searchCount.textContent = `${records.length} ${requestLabel} found in database`;
+      } else if (query) {
+        searchCount.textContent = `${records.length} of ${inboxRecords.length} ${requestLabel}`;
+      } else {
+        searchCount.textContent = `${records.length} ${requestLabel}`;
+      }
+    }
+  };
+
+  let searchAbortController = null;
+  let searchDebounceTimer;
+
+  const searchDatabase = async (query) => {
+    if (searchAbortController) searchAbortController.abort();
+    const controller = new AbortController();
+    searchAbortController = controller;
+    try {
+      const response = await fetch(`/admin/api/submissions/search?q=${encodeURIComponent(query)}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (response.status === 401) {
+        window.location.reload();
+        return;
+      }
+      if (!response.ok) throw new Error('Search request failed.');
+      const result = await response.json();
+      if (!result.success || !Array.isArray(result.records)) throw new Error('Search response was invalid.');
+      if (searchAbortController !== controller) return;
+      renderRecords(result.records, result.query || query, true);
+      if (actionStatus && result.records.length === 0) {
+        actionStatus.textContent = '';
+      }
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      if (searchAbortController !== controller) return;
+      setLiveStatus('Search is unavailable right now', 'error');
     }
   };
 
   const applySearch = () => {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    const visibleRecords = query
-      ? inboxRecords.filter((record) => `${record.email} ${record.passcode}`.toLowerCase().includes(query))
-      : inboxRecords;
-    renderRecords(visibleRecords, query);
+    const query = searchInput ? searchInput.value.trim() : '';
+    if (!query) {
+      if (searchAbortController) searchAbortController.abort();
+      renderRecords(inboxRecords, '');
+      return;
+    }
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => { searchDatabase(query.toLowerCase()); }, 250);
   };
 
   const refreshInbox = async () => {

@@ -120,6 +120,20 @@ app.get('/admin/api/submissions', async (req, res, next) => {
   }
 });
 
+app.get('/admin/api/submissions/search', async (req, res, next) => {
+  if (!isAdminAuthenticated(req)) return res.status(401).json({ success: false, error: 'Admin session required.' });
+  const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  if (!query || query.length > 200) {
+    return res.status(400).json({ success: false, error: 'Enter an email or interview passcode to search.' });
+  }
+  try {
+    const records = await submissions.searchSubmissions(process.env.ADMIN_PASSWORD, query);
+    res.json({ success: true, records, query });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get('/admin/api/submissions/stream', (req, res) => {
   if (!isAdminAuthenticated(req)) return res.status(401).end();
   res.set({
