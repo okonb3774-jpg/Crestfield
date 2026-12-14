@@ -21,6 +21,7 @@
 - Term "application reference" removed; all providers use "interview passcode".
 - Admin page layout (user-specified order): **Verification requests section first (top)**, then Edit invitation details below.
 - Request table must be inside a bounded container with both X and Y overflow (sticky headers) — avoid endless page scrolling.
+- Request table loads **all records with no limit** (past, present, future); newest first; internal scrolling handles volume.
 - Request table groups submissions by day: each new date starts with a bold full-width gold divider row showing the date and number of requests that day. Dividers must persist through live updates and within search-filtered results (with per-filter day counts).
 - Search field on Verification requests filters live by applicant email and passcode; show request count and a "no matches" empty state; live refreshes must preserve the active search query.
 - Admin layout should be polished and responsive across all devices (better spacing, mobile-friendly).
@@ -33,6 +34,7 @@
 - Encryption helper lives in a separate PostgreSQL schema; calls must be schema-qualified due to empty `search_path` at runtime.
 - Admin password stored in environment variable `ADMIN_PASSWORD`; server syncs stored verification on every startup so password changes propagate.
 - Temporary admin password was set during testing — must be changed before public launch.
+- Database row cap on the admin table was removed at user request so every record is always visible; bounded container with internal scroll keeps the page manageable.
 - Error path returns applicant to the passcode step (not email step) for retry.
 - Day grouping is implemented in both server-rendered table and live-update scripts so initial load, refreshes, and searches stay consistent; build verified.
 - Full end-to-end flow tested live for both modal types: Gmail submission → Success → letter page; Outlook submission → Error → retry message.
